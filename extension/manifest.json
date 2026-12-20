@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "apple-translation-mcp",
   "display_name": "Translation",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "On-device translation of text through Apple's Translation framework",
   "long_description": "A local MCP server written in Swift for Apple's Translation framework. It lists the languages Translation supports, reports whether a pairing of languages is installed, supported or unsupported (by languages or by a sample text), and translates batches of text on this Mac, plain or attributed (skipsTranslation, links and the time ranges of Speech results).\n\nTranslation runs entirely on the device. Apple may collect the bundle identifier and the language pair, never the text. This server cannot download a language, because Translation only asks for a download through an app's window: install languages in System Settings > General > Language & Region > Translation Languages.\n\nEvery result is bounded. A batch that does not finish in time returns the items that did and names the clientIdentifiers that did not.\n\nThis server reads no file and changes nothing. Every call is logged in ~/Library/Logs/codes.eneko.mcp with the language pair it used, never the texts.\n\nNot affiliated with or endorsed by Apple Inc.",
   "author": {
