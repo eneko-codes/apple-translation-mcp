@@ -59,14 +59,14 @@ public enum ToolError: Error, Equatable {
             return """
                 Translation does not support this pairing of source and target. A language \
                 is never paired with itself, a regional variant included (English (UK) to \
-                English (US) is refused). translation_get_status tells whether a pairing \
+                English (US) is refused). translation_get_language_status tells whether a pairing \
                 is supported.
                 """
         case .unableToIdentifyLanguage:
             return """
                 Translation could not identify the language of the text. Give at least \
                 \(Configuration.advisedDetectionCharacters) characters of running text in \
-                one language, or ask translation_get_status with the source language.
+                one language, or ask translation_get_language_status with the source language.
                 """
         case .nothingToTranslate:
             return "Translation found nothing to translate in the text."
@@ -77,7 +77,7 @@ public enum ToolError: Error, Equatable {
                 A language of this pairing is not installed, and this server cannot download \
                 one: Translation only asks for a download through an app's window. The person \
                 installs it in System Settings > General > Language & Region > Translation \
-                Languages. translation_get_status reports whether a pairing is installed.
+                Languages. translation_get_language_status reports whether a pairing is installed.
                 """
         case .internalError:
             return "Translation reported an internal error. Try again."

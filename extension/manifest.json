@@ -33,19 +33,19 @@
   "tools": [
     {
       "name": "translation_list_languages",
-      "description": "Lists the languages LanguageAvailability reports as supported for a strategy, a page at a time, with their English names, identifiers, language code, script and region."
+      "description": "Lists the languages Translation supports for a strategy."
     },
     {
-      "name": "translation_get_status",
-      "description": "Asks LanguageAvailability whether a pairing of a source and an optional target language, each named in English, is installed, supported or unsupported."
+      "name": "translation_get_language_status",
+      "description": "Reports whether a pair of languages is installed, downloadable or unsupported for translation."
     },
     {
-      "name": "translation_get_status_for_text",
-      "description": "Asks LanguageAvailability to identify the language of a sample text and report whether translating it is installed, supported or unsupported."
+      "name": "translation_get_language_status_for_text",
+      "description": "Reports whether the language of a sample text can be translated into a target language."
     },
     {
       "name": "translation_translate",
-      "description": "Translates a batch of plain or attributed texts in one installed source language with a TranslationSession. Returns the items that finished in request order and names those that did not."
+      "description": "Translates a batch of texts from one installed language into another on this Mac."
     }
   ],
   "compatibility": {

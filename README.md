@@ -11,8 +11,8 @@ Not affiliated with or endorsed by Apple Inc.
 | Tool | Apple interface | What it does |
 |---|---|---|
 | `translation_list_languages` | `LanguageAvailability(preferredStrategy:).supportedLanguages` | Lists the supported languages, 50 to a page, with their English names, identifiers, language code, script and region. |
-| `translation_get_status` | `LanguageAvailability.status(from:to:)` | Says whether a pairing is installed, supported (downloadable) or unsupported. |
-| `translation_get_status_for_text` | `LanguageAvailability.status(for:to:)` | Identifies the language of a sample text (20 characters or more advised) and gives the status of translating it. |
+| `translation_get_language_status` | `LanguageAvailability.status(from:to:)` | Says whether a pairing is installed, supported (downloadable) or unsupported. |
+| `translation_get_language_status_for_text` | `LanguageAvailability.status(for:to:)` | Identifies the language of a sample text (20 characters or more advised) and gives the status of translating it. |
 | `translation_translate` | `TranslationSession(installedSource:target:preferredStrategy:)`, `translate(batch:)`, `translate(_:)` | Translates a batch of plain or attributed texts in one installed source language. |
 
 All four tools only read. Every result names a language beside its identifier, in English, and a call's object is its language pair.
@@ -27,9 +27,9 @@ A batch holds up to 20 items, 2,000 characters an item, 6,000 characters and 150
 - **Attributed text goes one item at a time.** `translate(batch:)` returns `attributedTargetText` as nil, whatever the request held (measured on macOS 27.3), so attributed items use `translate(_:)`. With `lowLatency` the result is one run of text without any attribute (link, `skipsTranslation` or `audioTimeRange`), as measured on macOS 27.3; `highFidelity` keeps them.
 - **The source language is always named.** The initializer without a window requires it, and `status(for:to:)` detects a language without returning it.
 - **A language is never paired with itself**, a regional variant included.
-- **The texts of a batch are not checked against the source language.** Translation returned a translation of German text declared as Spanish; check the language first with `translation_get_status_for_text`.
-- **Run against the packed server, signed with a Developer ID and sandboxed, with invented sentences:** `initialize`, `tools/list`, a refused argument, `translation_get_status` for English to Spanish and one `translation_translate` of Spanish to English in a single plain item, which succeeded and left a log line with the pair and no text.
-- **Not run on the packed server:** `translation_list_languages`, `translation_get_status_for_text`, attributed items, `lowLatency`, a batch of several items, a batch that runs the full 120 seconds, and results larger than the result limit; the last two were tested only against doubles.
+- **The texts of a batch are not checked against the source language.** Translation returned a translation of German text declared as Spanish; check the language first with `translation_get_language_status_for_text`.
+- **Run against the packed server, signed with a Developer ID and sandboxed, with invented sentences:** `initialize`, `tools/list`, a refused argument, `translation_get_language_status` for English to Spanish and one `translation_translate` of Spanish to English in a single plain item, which succeeded and left a log line with the pair and no text.
+- **Not run on the packed server:** `translation_list_languages`, `translation_get_language_status_for_text`, attributed items, `lowLatency`, a batch of several items, a batch that runs the full 120 seconds, and results larger than the result limit; the last two were tested only against doubles.
 
 ## Install
 
