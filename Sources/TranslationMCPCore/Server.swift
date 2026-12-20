@@ -3,7 +3,7 @@ import Foundation
 public enum TranslationMCPServer {
 
     public static let name = "apple-translation-mcp"
-    public static let version = "1.0.0"
+    public static let version = "2.0.0"
 
     public static func run(store: any TranslationStore = SystemTranslationStore()) async {
         Diagnostics.started(version: version)
