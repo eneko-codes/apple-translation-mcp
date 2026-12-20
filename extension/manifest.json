@@ -36,11 +36,11 @@
       "description": "Lists the languages LanguageAvailability reports as supported for a strategy, a page at a time, with their English names, identifiers, language code, script and region."
     },
     {
-      "name": "translation_get_status",
+      "name": "translation_get_language_status",
       "description": "Asks LanguageAvailability whether a pairing of a source and an optional target language, each named in English, is installed, supported or unsupported."
     },
     {
-      "name": "translation_get_status_for_text",
+      "name": "translation_get_language_status_for_text",
       "description": "Asks LanguageAvailability to identify the language of a sample text and report whether translating it is installed, supported or unsupported."
     },
     {

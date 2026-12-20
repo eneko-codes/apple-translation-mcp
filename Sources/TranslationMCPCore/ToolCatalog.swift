@@ -3,8 +3,8 @@ import Foundation
 public enum ToolCatalog {
 
     public static let listLanguagesName = "translation_list_languages"
-    public static let getStatusName = "translation_get_status"
-    public static let getStatusForTextName = "translation_get_status_for_text"
+    public static let getStatusName = "translation_get_language_status"
+    public static let getStatusForTextName = "translation_get_language_status_for_text"
     public static let translateName = "translation_translate"
 
     public static func all() -> [Tool] {

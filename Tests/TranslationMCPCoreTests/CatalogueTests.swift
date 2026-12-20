@@ -9,8 +9,8 @@ struct CatalogueTests {
     @Test("Exactly the four tools, all named translation_")
     func names() {
         #expect(ToolCatalog.all().map(\.name) == [
-            "translation_list_languages", "translation_get_status",
-            "translation_get_status_for_text", "translation_translate",
+            "translation_list_languages", "translation_get_language_status",
+            "translation_get_language_status_for_text", "translation_translate",
         ])
     }
 
