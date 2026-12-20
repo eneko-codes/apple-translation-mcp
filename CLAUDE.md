@@ -35,9 +35,9 @@ swift test
 
 **Apple silicon only.** `scripts/pack.sh` builds arm64 alone and fails otherwise.
 
-**Bounds** are constants in `Configuration`; schemas, descriptions and instructions interpolate them. `translation_translate` has its own budget (`translationBudget`) inside the call limit (`timeout`): at the budget it returns what the `TranslationCollector` holds, with `Notice.partial` and the missing `clientIdentifier`s.
+**Bounds** are constants in `Configuration`; schemas interpolate them. `translation_translate` has its own budget (`translationBudget`) inside the call limit (`timeout`): at the budget it returns what the `TranslationCollector` holds, with `Notice.partial` and the missing `clientIdentifier`s.
 
-**Version.** `extension/manifest.json`, `TranslationMCPServer.version` in `Server.swift` and `CFBundleShortVersionString` in `Resources/Info.plist` agree; `CatalogueTests` checks them. The text the model reads is code: update instructions, descriptions, manifest `tools` and `long_description` and `README.md` with the behaviour.
+**Version.** `extension/manifest.json`, `TranslationMCPServer.version` in `Server.swift` and `CFBundleShortVersionString` in `Resources/Info.plist` agree; `CatalogueTests` checks them. The text the model reads is code: update descriptions, manifest `tools` and `long_description` and `README.md` with the behaviour.
 
 ## Diagnostics
 

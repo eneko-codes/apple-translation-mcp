@@ -22,7 +22,7 @@ LONGEST_TOOL_DESCRIPTION = 160
 LONGEST_ARGUMENT_DESCRIPTION = 120
 EFFECTS = {"read", "create", "update", "delete", "send", "run"}
 HINTS = ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint")
-NAMED_VERBS = {"delete", "remove", "move", "send", "run", "close", "print", "terminate", "replace", "revert", "restore"}
+NAMED_VERBS = {"delete", "remove", "move", "rename", "send", "run", "close", "print", "terminate", "replace", "revert", "restore"}
 NAME = re.compile(r"^[a-z]+(_[a-z]+)+$")
 
 BANNED_EVERYWHERE = [
