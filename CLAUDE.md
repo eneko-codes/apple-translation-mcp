@@ -31,7 +31,7 @@ swift test
 
 ## Architecture
 
-**Names.** `Format.languageName` gives a language's English name from the identifier as given (the minimal identifier in language rows). The object of a call is the language pair (`Format.pair`, `TranslationTools.declaredObjects`), never a text; a failure keeps the same objects.
+**Names.** `Format.languageName` gives a language's English name from the identifier as given (the minimal identifier in language rows). The object of a status or translation call is the language pair (`Format.pair`, `TranslationTools.declaredObjects`), never a text, and a failure keeps it; the objects of a listing are the languages it shows.
 
 **Apple silicon only.** `scripts/pack.sh` builds arm64 alone and fails otherwise.
 

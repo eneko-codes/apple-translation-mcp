@@ -15,7 +15,7 @@ Not affiliated with or endorsed by Apple Inc.
 | `translation_get_language_status_for_text` | `LanguageAvailability.status(for:to:)` | Identifies the language of a sample text (20 characters or more advised) and gives the status of translating it. |
 | `translation_translate` | `TranslationSession(installedSource:target:preferredStrategy:)`, `translate(batch:)`, `translate(_:)` | Translates a batch of plain or attributed texts in one installed source language. |
 
-All four tools only read. Every result names a language beside its identifier, in English, and a call's object is its language pair.
+All four tools only read. Every result names a language beside its identifier, in English, and the object of a status or translation call is its language pair, of a listing the languages it shows.
 
 `preferredStrategy` is `highFidelity` or `lowLatency`. Omitted, the framework's own default applies and the result reports it. `highFidelity` uses the Apple Intelligence models when the Mac has them and otherwise falls back to `lowLatency`; no response property says which ran.
 
@@ -41,7 +41,7 @@ The server runs in the App Sandbox with the entitlement `com.apple.security.app-
 
 ## Log
 
-Every call is logged to `~/Library/Logs/codes.eneko.mcp/apple-translation-mcp-<date>.jsonl`, one JSON object a line, readable by your account only and kept for 90 days. A line holds the time, the server and its version, the tool, its effect, the kind of object, the language pair of the call (source and target with their English names), how many there were, the outcome, the kind of error and the duration. It never holds a text to translate, a translation or the text of an error.
+Every call is logged to `~/Library/Logs/codes.eneko.mcp/apple-translation-mcp-<date>.jsonl`, one JSON object a line, readable by your account only and kept for 90 days. A line holds the time, the server and its version, the tool, its effect, the kind of object, the language pair of the call (source and target with their English names) or the languages a listing showed, how many there were, the outcome, the kind of error and the duration. It never holds a text to translate, a translation or the text of an error.
 
 ## Development
 
