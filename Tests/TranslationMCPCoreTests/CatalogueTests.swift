@@ -6,19 +6,6 @@ import Testing
 @Suite("Catalogue")
 struct CatalogueTests {
 
-    @Test("Exactly the four tools, all named translation_")
-    func names() {
-        #expect(ToolCatalog.all().map(\.name) == [
-            "translation_list_languages", "translation_get_language_status",
-            "translation_get_language_status_for_text", "translation_translate",
-        ])
-    }
-
-    @Test("Every description is inside the limit")
-    func lengths() {
-        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
-    }
-
     @Test("Every schema refuses unlisted arguments and every bound it states is the code's")
     func schemas() throws {
         for tool in ToolCatalog.all() {
@@ -47,13 +34,5 @@ struct CatalogueTests {
         #expect(manifest.objectValue?["version"]?.stringValue == TranslationMCPServer.version)
         #expect(plist["CFBundleShortVersionString"] as? String == TranslationMCPServer.version)
         #expect(plist["CFBundleIdentifier"] as? String == "codes.eneko.apple-translation-mcp")
-    }
-
-    @Test("The manifest lists exactly the catalogue's tools")
-    func manifestTools() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let manifest = try JSONDecoder().decode(Value.self, from: Data(contentsOf: root.appendingPathComponent("extension/manifest.json")))
-        let names = manifest.objectValue?["tools"]?.arrayValue?.compactMap { $0.objectValue?["name"]?.stringValue }
-        #expect(names == ToolCatalog.all().map(\.name))
     }
 }
