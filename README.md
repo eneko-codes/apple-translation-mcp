@@ -33,7 +33,7 @@ A batch holds up to 20 items, 2,000 characters an item, 6,000 characters and 150
 
 ## Install
 
-Requires macOS 27.0 or later and Swift 6. Releases carry the source only. Run `./scripts/pack.sh`, which builds for Apple silicon, signs with `MCPB_SIGN_IDENTITY` (ad hoc when unset), checks the sandbox and the tools, copies the drawing in `Resources/icon.png` into the package and writes `dist/apple-translation-mcp.mcpb`; open it with Claude. With an ad-hoc signature macOS ties any permission to the binary's hash, so sign with your own certificate to keep them across rebuilds. The icon in `Resources/icon.icon` is drawn for this server with Icon Composer, and `Resources/icon.png` is its render.
+Requires macOS 27.3 or later and Swift 6. Releases carry the source only. Run `./scripts/pack.sh`, which builds for Apple silicon, signs with `MCPB_SIGN_IDENTITY` (ad hoc when unset), checks the sandbox and the tools, copies the drawing in `Resources/icon.png` into the package and writes `dist/apple-translation-mcp.mcpb`; open it with Claude. With an ad-hoc signature macOS ties any permission to the binary's hash, so sign with your own certificate to keep them across rebuilds. The icon in `Resources/icon.icon` is drawn for this server with Icon Composer, and `Resources/icon.png` is its render.
 
 ## What it can reach
 
